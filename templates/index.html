@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataSmart AI - Smart Learning Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body id="home">
+    <header class="dashboard-header">
+    <div class="brand">
+        <span class="brand-icon">✦</span>
+        <h2>DataSmart <span>AI</span></h2>
+    </div>
+
+    <nav class="dashboard-nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#upload">Analytics</a>
+        <a href="#chatbot">AI Assistant</a>
+        <a href="#contact">Content</a>
+    </nav>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        AI Online
+    </div>
+</header>
+
+    <header>
+        <h1>🎓 DataSmart AI</h1>
+        <p>Your Personal AI Learning Assistant</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#chat">AI Chatbot</a>
+    </nav>
+
+    <section id="home" class="hero">
+        <h2>Welcome to DataSmart AI</h2>
+        <p>Learn smarter, understand better and achieve more.</p>
+        <a href="#chat" class="btn">Start Learning</a>
+    </section>
+
+    <section id="features">
+        <h2>Our Features</h2>
+        <div class="features">
+            <div class="feature">
+                <h3>🤖 AI Chatbot</h3>
+                <p>Get instant answers to your academic questions.</p>
+            </div>
+
+            <div class="feature">
+                <h3>📚 Smart Learning</h3>
+                <p>Understand difficult subjects easily.</p>
+            </div>
+
+            <div class="feature">
+                <h3>📝 Exam Preparation</h3>
+                <p>Prepare for examinations with AI assistance.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="chat">
+        <h2>Ask DataSmart AI</h2>
+        <div class="chatbox">
+            <div id="chat-messages">
+                <p class="bot">Hello! Welcome to DataSmart AI. Ask me anything!</p>
+            </div>
+
+            <input type="text" id="user-input"
+                placeholder="Type your question here...">
+
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </section>
+    <section class="welcome-banner">
+    <h1>Welcome to DataSmart AI 🚀</h1>
+    <p>Your intelligent platform for smarter data analysis.</p>
+    <p>Upload your dataset and discover meaningful insights with AI.</p>
+</section>
+<section class="cleaning-section" id="cleaning">
+    <h2>Data Cleaning</h2>
+    <p>Clean your dataset by removing duplicates and handling missing values.</p>
+
+    <label>
+        <input type="checkbox" id="remove-duplicates" checked>
+        Remove duplicate records
+    </label>
+
+    <br><br>
+
+    <label for="missing-method">Handle missing values:</label>
+
+    <select id="missing-method">
+        <option value="none">Keep missing values</option>
+        <option value="drop">Remove rows with missing values</option>
+        <option value="mean">Fill missing numeric values with mean</option>
+    </select>
+
+    <br><br>
+
+    <button type="button" onclick="cleanDataset()">
+        Clean Dataset
+    </button>
+
+    <div id="cleaning-result"></div>
+</section>
+<section class="features-section">
+    <h2>Powerful Features</h2>
+    <p>Everything you need to understand your data.</p>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <h3>📂 Dataset Upload</h3>
+            <p>Upload CSV and Excel datasets easily.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📊 Data Visualisation</h3>
+            <p>Automatically generate charts from your data.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🤖 AI Analysis</h3>
+            <p>Get intelligent insights powered by Gemini AI.</p>
+        </div>
+    </div>
+</section>
+<section class="about-section" id="about">
+    <h2>About DataSmart AI</h2>
+
+    <p>
+        DataSmart AI is an intelligent data analytics platform
+        designed to simplify data analysis using Artificial Intelligence.
+    </p>
+
+    <p>
+        Users can upload CSV and Excel datasets, explore dataset
+        information, generate visualisations and receive AI-powered
+        insights using Gemini AI.
+    </p>
+</section>
+<section class="how-it-works">
+    <h2>How DataSmart AI Works</h2>
+    <p>Analyse your dataset in three simple steps.</p>
+
+    <div class="steps-container">
+        <div class="step-card">
+            <span>01</span>
+            <h3>Upload Dataset</h3>
+            <p>Select your CSV or Excel file.</p>
+        </div>
+
+        <div class="step-card">
+            <span>02</span>
+            <h3>Analyse Data</h3>
+            <p>Our system examines your dataset and creates charts.</p>
+        </div>
+
+        <div class="step-card">
+            <span>03</span>
+            <h3>Get AI Insights</h3>
+            <p>Gemini AI explains important patterns and observations.</p>
+        </div>
+    </div>
+</section>
+    <section class="dashboard-stats">
+    <div class="stat-card">
+        <div class="stat-icon">📁</div>
+        <h3>Dataset Analysis</h3>
+        <p>Upload and analyse your data</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <h3>Smart Visualisation</h3>
+        <p>Generate automatic charts</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🤖</div>
+        <h3>AI Insights</h3>
+        <p>Understand your data with Gemini</p>
+    </div>
+</section>
+
+    <section class="upload-section" id="upload">
+    <h2>Upload Your Dataset</h2>
+    <p>Upload a CSV or Excel file to analyse your data.</p>
+
+    <input type="file" id="dataset-file" accept=".csv,.xlsx">
+
+    <button type="button" onclick="uploadDataset()">
+        Analyse Dataset
+    </button>
+
+    <div id="analysis-result"></div>
+    <div class="chart-selection-section">
+    <h3>📊 Choose Your Chart Type</h3>
+
+    <label for="chart-type">Select Chart:</label>
+
+    <select id="chart-type">
+        <option value="bar">Bar Chart</option>
+        <option value="pie">Pie Chart</option>
+        <option value="line">Line Chart</option>
+        <option value="histogram">Histogram</option>
+    </select>
+
+    <button type="button" onclick="generateSelectedChart()">
+        Generate Chart
+    </button>
+
+    <div id="custom-chart-result"></div>
+</div>
+</section>
+
+<section class="chat-section" id="chatbot">
+    <h2>DataSmart AI Chatbot</h2>
+    <p>Ask any question about data analytics or your studies.</p>
+
+    <div id="chat-box">
+        <div class="bot-message">
+            Hello! I am DataSmart AI. How can I help you?
+        </div>
+    </div>
+
+    <div class="chat-input-area">
+        <input
+            type="text"
+            id="chat-message"
+            placeholder="Ask your question..."
+        >
+
+        <button type="button" onclick="sendMessage()">
+            Send
+        </button>
+    </div>
+</section>
+<section class="contact-section" id="contact">
+    <h2>Contact Us</h2>
+    <p>Have questions about DataSmart AI? We are here to help!</p>
+
+    <div class="contact-card">
+        <h3>DataSmart AI</h3>
+        <p>Smart Data Analytics Platform</p>
+        <p>Designed to make data analysis easier with AI.</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 DataSmart AI | Smart Data Analytics Platform</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
