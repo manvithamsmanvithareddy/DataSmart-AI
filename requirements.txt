@@ -1,2 +1,10 @@
 
+Flask
+pandas
+numpy
+openpyxl
+matplotlib
+python-dotenv
+google-genai
+reportlab
 gunicorn
